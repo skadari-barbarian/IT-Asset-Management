@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li class="active"><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>Asset Assignments</h1>
+                    <p>Assign available assets to employees, track returns, and monitor overdue items.</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="primary-btn admin-only" id="newAssignmentBtn">+ Assign Asset</button>
+                </div>
+            </header>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <h3>Total Records</h3>
+                    <h2 id="totalAssignments">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Active</h3>
+                    <h2 id="activeAssignments">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Returned</h3>
+                    <h2 id="returnedAssignments">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Overdue</h3>
+                    <h2 id="overdueAssignments">0</h2>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="assignSearch" placeholder="Search by assignment ID, asset, or employee...">
+                    <select id="filterAssignStatus">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="filterOverdue"> Overdue Only
+                    </label>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Asset</th>
+                                <th>Employee</th>
+                                <th>Assigned Date</th>
+                                <th>Expected Return</th>
+                                <th>Actual Return</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentsTableBody">
+                            <tr><td colspan="8" class="loading-state">Loading assignments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- New Assignment Modal -->
+    <div class="modal" id="assignModal" hidden>
+        <form class="modal-box" id="assignForm" style="max-width:500px;">
+            <h3>Assign Available Asset</h3>
+            <label>Select Available Asset *
+                <select id="asgAsset" required></select>
+            </label>
+            <label>Select Active Employee *
+                <select id="asgEmployee" required></select>
+            </label>
+            <label>Assigned Date *<input type="date" id="asgDate" required></label>
+            <label>Expected Return Date<input type="date" id="asgExpectedReturn"></label>
+            <label>Notes<textarea id="asgNotes" rows="2" placeholder="Optional assignment notes..."></textarea></label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelAssignBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Confirm Assignment</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Return Asset Modal -->
+    <div class="modal" id="returnModal" hidden>
+        <form class="modal-box" id="returnForm" style="max-width:440px;">
+            <h3>Return Asset</h3>
+            <input type="hidden" id="returnAssignId">
+            <label>Actual Return Date *<input type="date" id="retDate" required></label>
+            <label>Return Condition *
+                <select id="retCondition" required>
+                    <option value="Good">Good (Makes Asset Available)</option>
+                    <option value="New">New (Makes Asset Available)</option>
+                    <option value="Fair">Fair (Makes Asset Available)</option>
+                    <option value="Damaged">Damaged (Keeps Unavailable)</option>
+                    <option value="Under Maintenance">Under Maintenance (Keeps Unavailable)</option>
+                </select>
+            </label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelReturnBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Complete Return</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="assignments.js"></script>
+</body>
+</html>

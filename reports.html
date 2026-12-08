@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li class="active"><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>Reports &amp; Analytics</h1>
+                    <p>Generate real-time reports from database records and export to CSV.</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="primary-btn" id="exportReportBtn">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </header>
+
+            <section class="content-card">
+                <div class="toolbar">
+                    <select id="reportType">
+                        <option value="inventory">Asset Inventory Report</option>
+                        <option value="availability">Available vs Unavailable Assets</option>
+                        <option value="allocation">Employee-wise Asset Allocation</option>
+                        <option value="history">Assignment History</option>
+                        <option value="overdue">Overdue Asset Returns</option>
+                        <option value="maintenance">Maintenance &amp; Retired Records</option>
+                        <option value="licenses">License Expiry Report</option>
+                    </select>
+                    <input type="date" id="reportFrom" title="From Date (Assignment History)">
+                    <input type="date" id="reportTo" title="To Date (Assignment History)">
+                    <button type="button" class="secondary-btn" id="runReportBtn">Generate</button>
+                </div>
+                <p id="reportMeta" style="font-size:13px;color:#64748b;margin-bottom:12px;"></p>
+                <div class="table-container">
+                    <table class="data-table" id="reportTable">
+                        <thead id="reportHead"></thead>
+                        <tbody id="reportBody">
+                            <tr><td class="loading-state">Select a report and click Generate.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

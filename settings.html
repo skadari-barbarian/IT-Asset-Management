@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li class="active"><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>System Settings</h1>
+                    <p>Configure application preferences and account security.</p>
+                </div>
+            </header>
+
+            <section class="content-card admin-only" style="margin-bottom:20px;">
+                <h2 style="margin-bottom:14px;">Organization &amp; Inventory Settings</h2>
+                <form id="settingsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;">
+                    <label>Company Name<input type="text" id="sCompanyName" required></label>
+                    <label>Asset ID Prefix<input type="text" id="sAssetPrefix" required></label>
+                    <label>License Expiry Warning (Days)<input type="number" id="sWarningDays" min="1" max="180" required></label>
+                    <label>Default Currency<input type="text" id="sCurrency" required></label>
+                    <div style="grid-column:1 / -1;">
+                        <button type="submit" class="primary-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="content-card">
+                <h2 style="margin-bottom:14px;">Change Password</h2>
+                <form id="passwordForm" style="display:grid;gap:12px;max-width:400px;">
+                    <label>Current Password<input type="password" id="pCurrent" required></label>
+                    <label>New Password (min 6 chars)<input type="password" id="pNew" minlength="6" required></label>
+                    <div>
+                        <button type="submit" class="primary-btn">Update Password</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offboarding | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li class="active"><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>Employee Offboarding</h1>
+                    <p>Track asset recovery and clearance for departing employees.</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="primary-btn admin-only" id="newOffboardingBtn">+ New Offboarding Case</button>
+                </div>
+            </header>
+
+            <section class="content-card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Case ID</th>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Exit Date</th>
+                                <th>Asset Returnable</th>
+                                <th>Pending Assets</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offboardingTableBody">
+                            <tr><td colspan="8" class="loading-state">Loading offboarding cases...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="offModal" hidden>
+        <form class="modal-box" id="offForm" style="max-width:480px;">
+            <h3>New Offboarding Case</h3>
+            <label>Employee *<select id="offEmp" required></select></label>
+            <label>Exit Date *<input type="date" id="offDate" required></label>
+            <label>Reason<input type="text" id="offReason" placeholder="Resignation / Contract End"></label>
+            <label>Notes<textarea id="offNotes" rows="2"></textarea></label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelOffBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Create Case</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="offboarding.js"></script>
+</body>
+</html>

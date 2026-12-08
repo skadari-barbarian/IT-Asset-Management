@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licenses | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li class="active"><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>Software Licenses</h1>
+                    <p>Track software subscriptions, seat utilization, and expiration dates.</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="primary-btn admin-only" id="addLicenseBtn">+ Add License</button>
+                </div>
+            </header>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <h3>Total Licenses</h3>
+                    <h2 id="totalLicenses">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Active</h3>
+                    <h2 id="activeLicenses">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Expiring Soon</h3>
+                    <h2 id="expiringLicenses">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Expired</h3>
+                    <h2 id="expiredLicenses">0</h2>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="licSearch" placeholder="Search by name, vendor, or type...">
+                    <select id="filterLicStatus">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Expiring">Expiring</option>
+                        <option value="Expired">Expired</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>License Name</th>
+                                <th>Vendor</th>
+                                <th>Key</th>
+                                <th>Seats (Used/Total)</th>
+                                <th>Expiration</th>
+                                <th>Cost</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licensesTableBody">
+                            <tr><td colspan="9" class="loading-state">Loading licenses...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="licModal" hidden>
+        <form class="modal-box" id="licForm" style="max-width:580px;">
+            <h3 id="licModalTitle">Add License</h3>
+            <input type="hidden" id="editLicId">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <label>License Name *<input type="text" id="lName" required placeholder="Microsoft 365 E3"></label>
+                <label>Vendor *<input type="text" id="lVendor" required placeholder="Microsoft"></label>
+                <label>License Key *<input type="text" id="lKey" required placeholder="XXXX-XXXX-XXXX"></label>
+                <label>License Type
+                    <select id="lType">
+                        <option value="Subscription">Subscription</option>
+                        <option value="Annual">Annual</option>
+                        <option value="Perpetual">Perpetual</option>
+                    </select>
+                </label>
+                <label>Purchase Date<input type="date" id="lPurchaseDate"></label>
+                <label>Expiration Date *<input type="date" id="lExpirationDate" required></label>
+                <label>Purchased Seats *<input type="number" id="lSeatsPurchased" min="1" value="10" required></label>
+                <label>Assigned Seats<input type="number" id="lSeatsAssigned" min="0" value="0" required></label>
+                <label>Cost ($)<input type="number" id="lCost" min="0" step="0.01" value="0"></label>
+                <label>Renewal Info<input type="text" id="lRenewal" placeholder="Auto-renew enabled"></label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelLicBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save License</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="licenses.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Asset Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+            <div class="hr-dropdown">
+                <div class="profile">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <select id="profileMenu">
+                        <option value="HR Admin">HR Admin</option>
+                        <option value="Profile">Profile</option>
+                        <option value="Logout">Logout</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header>
+                <div class="page-title">
+                    <h1>Dashboard</h1>
+                    <p>Overview of your IT assets and licenses</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="globalSearch" placeholder="Search assets, employees...">
+                    </div>
+                    <button type="button" class="notification-btn" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i><span class="badge" id="notifBadge">2</span>
+                    </button>
+                </div>
+            </header>
+            <section class="dashboard-container">
+                <div class="assets"><i class="fa-solid fa-laptop"></i>
+                    <div>
+                        <h2 id="statTotal">120</h2>
+                        <p>Total Assets</p>
+                    </div>
+                </div>
+                <div class="available"><i class="fa-solid fa-circle-check"></i>
+                    <div>
+                        <h2 id="statAvailable">72</h2>
+                        <p>Available</p>
+                    </div>
+                </div>
+                <div class="assigned"><i class="fa-solid fa-user-group"></i>
+                    <div>
+                        <h2 id="statAssigned">38</h2>
+                        <p>Assigned</p>
+                    </div>
+                </div>
+                <div class="returned"><i class="fa-solid fa-arrows-rotate"></i>
+                    <div>
+                        <h2 id="statReturned">10</h2>
+                        <p>Returned</p>
+                    </div>
+                </div>
+            </section>
+            <section class="representation">
+                <div class="asset-overview">
+                    <h3>Asset Overview</h3>
+                    <div class="chart-content">
+                        <div class="asset-donut-chart" id="assetDonut">
+                            <div class="chart-center">
+                                <h3 id="assetTotal">120</h3>
+                                <p>Total</p>
+                            </div>
+                        </div>
+                        <ul class="overview-things">
+                            <li><span class="available-dot"></span>Available<b id="pAvailable">0%</b></li>
+                            <li><span class="assigned-dot"></span>Assigned<b id="pAssigned">0%</b></li>
+                            <li><span class="maintenance-dot"></span>Under Maintenance<b id="pMaintenance">0%</b></li>
+                            <li><span class="retired-dot"></span>Retired<b id="pRetired">0%</b></li>
+                            <li><span class="unavailable-dot"></span>Unavailable<b id="pUnavailable">0%</b></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="license-summary">
+                    <div class="card-head">
+                        <h3>License Summary</h3><a href="licenses.html">View Details &rarr;</a>
+                    </div>
+                    <div class="chart-content">
+                        <div class="license-donut-chart" id="licenseDonut">
+                            <div class="chart-center">
+                                <h3>8</h3>
+                                <p>Total Licenses</p>
+                            </div>
+                        </div>
+                        <ul class="overview-things">
+                            <li><span class="active-dot"></span>Active<b>6</b></li>
+                            <li><span class="expiring-dot"></span>Expiring Soon<b>1</b></li>
+                            <li><span class="expired-dot"></span>Expired<b>1</b></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="asset-header">
+                <div class="table-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="assetSearch" placeholder="Search assets...">
+                </div>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option>Laptop</option>
+                    <option>Monitor</option>
+                    <option>Accessory</option>
+                    <option>Software</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option>Available</option>
+                    <option>Assigned</option>
+                    <option>Under Maintenance</option>
+                    <option>Retired</option>
+                    <option>Unavailable</option>
+                </select>
+                <button type="button" class="add-asset" id="addAssetBtn"><i class="fa-solid fa-plus"></i> Add
+                    Asset</button>
+            </section>
+            <section class="asset-table">
+                <h3><i class="fa-solid fa-cube"></i> Recent Assets</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset ID</th>
+                            <th>Asset Name</th>
+                            <th>Category</th>
+                            <th>Brand</th>
+                            <th>Assigned To</th>
+                            <th>Status</th>
+                            <th>Purchase Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assetBody"></tbody>
+                </table>
+                <p class="empty" id="emptyMsg" hidden>No assets found.</p>
+            </section>
+        </main>
+    </div>
+    <!-- Add / Edit modal -->
+    <div class="modal" id="modal" hidden>
+        <form class="modal-box" id="assetForm">
+            <h3 id="modalTitle">Add Asset</h3>
+            <input type="hidden" id="editId">
+            <label>Asset Name<input type="text" id="fName" required></label>
+            <label>Category
+                <select id="fCategory">
+                    <option>Laptop</option>
+                    <option>Monitor</option>
+                    <option>Accessory</option>
+                    <option>Software</option>
+                </select>
+            </label>
+            <label>Brand<input type="text" id="fBrand" required></label>
+            <label>Assigned To<input type="text" id="fAssigned" placeholder="Leave empty if not assigned"></label>
+            <label>Status
+                <select id="fStatus">
+                    <option>Available</option>
+                    <option>Assigned</option>
+                    <option>Under Maintenance</option>
+                    <option>Retired</option>
+                    <option>Unavailable</option>
+                </select>
+            </label>
+            <label>Purchase Date<input type="date" id="fDate" required></label>
+            <div class="modal-actions">
+                <button type="button" id="cancelBtn" class="btn-cancel">Cancel</button>
+                <button type="submit" class="add-asset">Save</button>
+            </div>
+        </form>
+    </div>
+    <script src="api.js"></script>
+    <script src="inventoryMS.js"></script>
+</body>
+
+</html>

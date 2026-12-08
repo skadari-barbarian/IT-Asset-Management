@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assets | IT Asset Manager</title>
+    <link rel="stylesheet" href="inventoryMS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-laptop"></i>
+                <p>IT Asset<br>Manager</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="inventoryMS.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li class="active"><a href="assets.html"><i class="fa-solid fa-cube"></i>Assets</a></li>
+                    <li><a href="employees.html"><i class="fa-solid fa-user-group"></i>Employees</a></li>
+                    <li><a href="assignments.html"><i class="fa-solid fa-right-left"></i>Assignments</a></li>
+                    <li><a href="offboarding.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Offboarding</a></li>
+                    <li><a href="licenses.html"><i class="fa-solid fa-key"></i>Licenses</a></li>
+                    <li><a href="reports.html"><i class="fa-solid fa-chart-column"></i>Reports</a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="page-content">
+            <header class="page-header">
+                <div>
+                    <h1>Asset Management</h1>
+                    <p>Manage and track all company assets, availability, and lifecycle condition.</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="secondary-btn" id="exportAssetsBtn">
+                        <i class="fa-solid fa-download"></i> Export CSV
+                    </button>
+                    <button type="button" class="secondary-btn admin-only" id="bulkAssetBtn">
+                        <i class="fa-solid fa-layer-group"></i> Bulk Add Assets
+                    </button>
+                    <button type="button" class="primary-btn admin-only" id="addAssetBtn">
+                        + Add Asset
+                    </button>
+                </div>
+            </header>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <h3>Total Assets</h3>
+                    <h2 id="totalAssets">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Available</h3>
+                    <h2 id="availableAssets">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Unavailable</h3>
+                    <h2 id="unavailableAssets">0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>Under Maintenance</h3>
+                    <h2 id="maintenanceAssets">0</h2>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="assetSearch" placeholder="Search by ID, name, brand, model, serial, location...">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Accessory">Accessory</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Mobile">Mobile</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">All Availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                    <select id="filterCondition">
+                        <option value="">All Conditions</option>
+                        <option value="New">New</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Damaged">Damaged</option>
+                        <option value="Under Maintenance">Under Maintenance</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="id" style="cursor:pointer;">Asset ID</th>
+                                <th data-sort="name" style="cursor:pointer;">Name</th>
+                                <th data-sort="category" style="cursor:pointer;">Category</th>
+                                <th data-sort="brand" style="cursor:pointer;">Brand / Model</th>
+                                <th>Serial No.</th>
+                                <th data-sort="condition" style="cursor:pointer;">Condition</th>
+                                <th data-sort="status" style="cursor:pointer;">Availability</th>
+                                <th>Assigned To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assetsTableBody">
+                            <tr><td colspan="9" class="loading-state">Loading assets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Single Add / Edit Asset Modal -->
+    <div class="modal" id="assetModal" hidden>
+        <form class="modal-box" id="assetForm" style="max-width:620px;">
+            <h3 id="assetModalTitle">Add Asset</h3>
+            <input type="hidden" id="editAssetId">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <label>Asset ID (auto if blank)<input type="text" id="aId" placeholder="AST-007"></label>
+                <label>Asset Name *<input type="text" id="aName" required placeholder="Dell Latitude 5540"></label>
+                <label>Category *
+                    <select id="aCategory" required>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Accessory">Accessory</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Mobile">Mobile</option>
+                    </select>
+                </label>
+                <label>Brand *<input type="text" id="aBrand" required placeholder="Dell"></label>
+                <label>Model<input type="text" id="aModel" placeholder="Latitude 5540"></label>
+                <label>Serial Number<input type="text" id="aSerial" placeholder="SN-12345"></label>
+                <label>Purchase Date<input type="date" id="aPurchaseDate"></label>
+                <label>Purchase Cost<input type="number" id="aCost" min="0" step="0.01" value="0"></label>
+                <label>Warranty Info<input type="text" id="aWarranty" placeholder="3 Years ProSupport"></label>
+                <label>Condition
+                    <select id="aCondition">
+                        <option value="New">New</option>
+                        <option value="Good" selected>Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Damaged">Damaged</option>
+                        <option value="Under Maintenance">Under Maintenance</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </label>
+                <label>Availability Status
+                    <select id="aStatus">
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </label>
+                <label>Location<input type="text" id="aLocation" placeholder="IT Store Room A"></label>
+            </div>
+            <label style="margin-top:8px;">Description<textarea id="aDescription" rows="2" placeholder="Optional notes..."></textarea></label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelAssetBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Asset</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bulk Add Assets Modal -->
+    <div class="modal" id="bulkModal" hidden>
+        <form class="modal-box" id="bulkForm" style="max-width:620px;">
+            <h3>Bulk Add Assets</h3>
+            <p style="font-size:13px;color:#64748b;margin-bottom:12px;">Create multiple identical asset records in a single transaction. Each asset receives a unique Asset ID.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <label>Quantity (1 - 500) *<input type="number" id="bQuantity" min="1" max="500" value="20" required></label>
+                <label>Asset Name *<input type="text" id="bName" required placeholder="Dell Latitude 5540"></label>
+                <label>Category *
+                    <select id="bCategory" required>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Accessory">Accessory</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Mobile">Mobile</option>
+                    </select>
+                </label>
+                <label>Brand *<input type="text" id="bBrand" required placeholder="Dell"></label>
+                <label>Model<input type="text" id="bModel" placeholder="Latitude 5540"></label>
+                <label>Serial Prefix (optional)<input type="text" id="bSerialPrefix" placeholder="SN-DL2026"></label>
+                <label>Purchase Date<input type="date" id="bPurchaseDate"></label>
+                <label>Unit Cost<input type="number" id="bCost" min="0" step="0.01" value="0"></label>
+                <label>Warranty Info<input type="text" id="bWarranty" placeholder="3 Years"></label>
+                <label>Location<input type="text" id="bLocation" placeholder="IT Store Room A"></label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelBulkBtn">Cancel</button>
+                <button type="submit" class="primary-btn" id="submitBulkBtn">Create Assets</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Asset Details & History Modal -->
+    <div class="modal" id="detailsModal" hidden>
+        <div class="modal-box" style="max-width:640px;">
+            <h3 id="detailsTitle">Asset Details</h3>
+            <div id="detailsContent" style="font-size:14px;line-height:1.6;color:#334155;"></div>
+            <div class="modal-actions">
+                <button type="button" class="primary-btn" id="closeDetailsBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="assets.js"></script>
+</body>
+</html>
