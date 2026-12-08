@@ -1,15 +1,26 @@
-
-# Next.js build files
-.next/
-out/
-
 # Dependencies
 node_modules/
+
+# Next.js build & cache
+.next/
+out/
 
 # Environment variables
 .env
 .env.local
 .env.*.local
 
-# Logs
+# Database runtime files
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Logs & OS files
+*.log
 npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local backups
+backup_original/
+backup_git/
