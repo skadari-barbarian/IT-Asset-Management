@@ -1,27 +1,22 @@
 const $ = (id) => document.getElementById(id);
-
 async function initOffboarding() {
     const user = await requireSession();
     if (!user) return;
     await loadCases();
-
     $("newOffboardingBtn")?.addEventListener("click", openOffModal);
     $("cancelOffBtn").addEventListener("click", () => ($("offModal").hidden = true));
     $("offForm").addEventListener("submit", createCase);
 }
-
 async function loadCases() {
     try {
         const data = await apiFetch("/api/offboarding");
         const list = data.cases || [];
         const tbody = $("offboardingTableBody");
         const isAdmin = window.currentUser?.role === "admin";
-
         if (list.length === 0) {
             tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No offboarding cases found.</td></tr>`;
             return;
         }
-
         tbody.innerHTML = list.map((c) => {
             const stClass = c.status === "In Progress" ? "inprogress" : c.status.toLowerCase();
             return `
@@ -44,7 +39,6 @@ async function loadCases() {
         showToast(err.message, "error");
     }
 }
-
 async function openOffModal() {
     try {
         const res = await apiFetch("/api/employees");
@@ -56,7 +50,6 @@ async function openOffModal() {
         showToast(err.message, "error");
     }
 }
-
 async function createCase(e) {
     e.preventDefault();
     try {
@@ -76,7 +69,6 @@ async function createCase(e) {
         showToast(err.message, "error");
     }
 }
-
 window.markCompleted = async function (id) {
     try {
         await apiFetch(`/api/offboarding/${encodeURIComponent(id)}`, {
@@ -89,5 +81,4 @@ window.markCompleted = async function (id) {
         showToast(err.message, "error");
     }
 };
-
 document.addEventListener("DOMContentLoaded", initOffboarding);
